@@ -170,7 +170,10 @@ html.dark {
     }
 }
 
-/* Pure fade page transition */
+/* Pure fade page transition (native cross-document, no JS router) */
+@view-transition {
+    navigation: auto;
+}
 ::view-transition-old(root) {
     animation: fade-out 0.5s ease-in-out both;
 }

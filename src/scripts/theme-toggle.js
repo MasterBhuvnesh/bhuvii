@@ -46,12 +46,6 @@
     // Set initial theme
     applyTheme(getActiveTheme());
 
-    // Attach toggle listener on first load
-    document.addEventListener('astro:page-load', setupThemeToggle);
-
-    // Re-apply theme after navigation
-    document.addEventListener('astro:after-swap', () => {
-        applyTheme(getActiveTheme());
-        setupThemeToggle();
-    });
+    // Runs inline in <head>, so wait for the button to exist
+    document.addEventListener('DOMContentLoaded', setupThemeToggle);
 })();

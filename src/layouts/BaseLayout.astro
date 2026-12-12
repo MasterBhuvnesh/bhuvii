@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 // Inlined so the theme is set before first paint without an extra request.
 import themeToggle from '../scripts/theme-toggle.js?raw';
 import '@fontsource/dm-sans/latin-300.css';
@@ -25,7 +24,6 @@ const year = new Date().getFullYear();
                 }
             } catch {}
         </script>
-        <ClientRouter />
         <script is:inline set:html={themeToggle} />
     </head>
     <body class="bg-main text-main">
